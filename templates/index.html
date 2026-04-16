@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weight Log</title>
+</head>
+<body>
+    <h1>Log Your Weight</h1>
+    <form action="/add" method="POST">
+        <input type="date" name="date_value" value="{{ today }}" required>
+        <input type="number" step="0.1" id="weight_input" name="weight_value" placeholder="Enter weight" required>
+        <button type="submit">Save Weight</button>
+    </form>
+
+    <hr>
+
+    <h3>
+        History 
+        <a href="/delete_all" onclick="return confirm('Are you sure you want to delete everything?')">
+            (Delete All)
+        </a>
+    </h3>
+    <ul>
+        {% for entry in entries %}
+            <li>{{ entry.date_recorded }}: <b>{{ entry.weight }} lbs</b></li>
+        {% endfor %}
+    </ul>
+
+
+    <script>
+        const weightBox = document.getElementById('weight_input');
+        weightBox.focus();
+    </script>
+
+
+</body>
+</html>
